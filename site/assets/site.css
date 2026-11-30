@@ -289,4 +289,4 @@ form .btn[disabled]{opacity:.6;cursor:progress;transform:none}
 @media (max-width:600px){.shots{gap:16px}.shot-phone img{border-radius:20px;box-shadow:0 0 0 5px var(--night),0 20px 40px -20px rgba(14,24,48,.45)}.shots figcaption{font-size:14px}}
 
 /* Müştəri loqosu: kvadrat fayldan ortadakı yazı zolağı göstərilir */
-.clients .logo{width:128px;height:64px;object-fit:cover;object-position:center;border-radius:14px;flex:none}
+.clients .logo{width:96px;height:72px;object-fit:cover;object-position:center;border-radius:14px;flex:none}

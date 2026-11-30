@@ -43,7 +43,7 @@ az:{
  'form.doneT':'Müraciətiniz qəbul olundu','form.doneP':'Bir iş günü ərzində sizinlə əlaqə saxlayacağıq.',
  'contact.title':'Sualınız var?','contact.sub':'Bizə yazın və ya zəng edin.','contact.email':'Email','contact.phone':'Telefon',
  'shots.kicker':'Real ekranlar','shots.title':'Müştəri və işçi nə görür','shots.card':'Müştərinin möhür kartı','shots.wait':'Möhür işçi təsdiqini gözləyir','shots.admin':'Statistika: müştərilər, möhürlər, geri qayıtma','shots.cardAlt':'Telefonda möhür kartı: 5 möhürdən 4-ü toplanıb, bonus saatları gedir','shots.waitAlt':'Telefonda möhür kartı: 1 möhür işçi təsdiqini gözləyir','shots.adminAlt':'İdarəetmə panelində göstəricilər səhifəsi',
- 'clients.kicker':'Müştərilərimiz','clients.title':'TrendStamp-dan istifadə edən bizneslər','clients.hezz':'Şirniyyat evi',
+ 'clients.kicker':'Müştərilərimiz','clients.title':'TrendStamp-dan istifadə edən bizneslər','clients.hezz':'Şirniyyat evi','clients.fortytwo':'Qəhvə qovurma evi',
  'footer.copy':'© 2026 Trend Solutions. Bütün hüquqlar qorunur.'
 },
 en:{
@@ -89,7 +89,7 @@ en:{
  'form.doneT':'Request received','form.doneP':'We’ll contact you within one business day.',
  'contact.title':'Have a question?','contact.sub':'Write to us or give us a call.','contact.email':'Email','contact.phone':'Phone',
  'shots.kicker':'Real screens','shots.title':'What customers and staff see','shots.card':'The customer’s stamp card','shots.wait':'A stamp waiting for staff approval','shots.admin':'Analytics: customers, stamps, return rate','shots.cardAlt':'Stamp card on a phone: 4 of 5 stamps collected during bonus hours','shots.waitAlt':'Stamp card on a phone: 1 stamp waiting for staff approval','shots.adminAlt':'Dashboard page of the admin panel',
- 'clients.kicker':'Our clients','clients.title':'Businesses using TrendStamp','clients.hezz':'Pastry shop',
+ 'clients.kicker':'Our clients','clients.title':'Businesses using TrendStamp','clients.hezz':'Pastry shop','clients.fortytwo':'Coffee roastery',
  'footer.copy':'© 2026 Trend Solutions. All rights reserved.'
 },
 ru:{
@@ -135,7 +135,7 @@ ru:{
  'form.doneT':'Заявка принята','form.doneP':'Мы свяжемся с вами в течение одного рабочего дня.',
  'contact.title':'Есть вопросы?','contact.sub':'Напишите или позвоните нам.','contact.email':'Email','contact.phone':'Телефон',
  'shots.kicker':'Реальные экраны','shots.title':'Что видят клиент и сотрудник','shots.card':'Карта штампов клиента','shots.wait':'Штамп ждёт подтверждения сотрудника','shots.admin':'Статистика: клиенты, штампы, возвраты','shots.cardAlt':'Карта штампов на телефоне: собрано 4 из 5, идут бонусные часы','shots.waitAlt':'Карта штампов на телефоне: 1 штамп ждёт подтверждения','shots.adminAlt':'Страница показателей в панели управления',
- 'clients.kicker':'Наши клиенты','clients.title':'Компании, которые используют TrendStamp','clients.hezz':'Кондитерская',
+ 'clients.kicker':'Наши клиенты','clients.title':'Компании, которые используют TrendStamp','clients.hezz':'Кондитерская','clients.fortytwo':'Обжарщик кофе',
  'footer.copy':'© 2026 Trend Solutions. Все права защищены.'
 }};
 
