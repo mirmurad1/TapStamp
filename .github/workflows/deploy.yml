@@ -1,10 +1,16 @@
-# Prod deploy: yalnız əl ilə (GitHub → Actions → Deploy → Run workflow) — bir kliklə təsdiq.
-# main-in son commit-i deploy olunur, o da yalnız həmin commit üçün CI (testlər) uğurla bitibsə.
+# Prod deploy: main-ə push olunanda CI (testlər) uğurla bitən kimi avtomatik başlayır.
+# Əl ilə də işə salmaq olar (GitHub → Actions → Deploy → Run workflow): main-in son commit-i deploy olunur,
+# o da yalnız həmin commit üçün CI uğurla bitibsə. CI uğursuzdursa, deploy olmur.
 # Serverdə SSH açarı yalnız scripts/remote-deploy.sh-ı işlədə bilər (bax: docs/deployment.md, "Avtomatik deploy").
 name: Deploy
 
 on:
   workflow_dispatch:
+  # CI main-ə push üçün bitəndə (uğurlu olub-olmadığı aşağıda, job-un "if"-ində yoxlanılır)
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -19,19 +25,25 @@ jobs:
   deploy:
     name: Prod deploy
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.conclusion == 'success')
     environment: production
     timeout-minutes: 30
+    env:
+      # Avtomatik deploy-da CI-in yoxladığı commit, əl ilə deploy-da main-in son commit-i
+      DEPLOY_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
     steps:
       - name: Bu commit üçün CI uğurludur
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          conclusion=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$GITHUB_SHA" \
+          conclusion=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$DEPLOY_SHA" \
             --event push --json status,conclusion \
             --jq '[.[] | select(.status == "completed")][0].conclusion // "none"')
           if [ "$conclusion" != "success" ]; then
-            echo "::error::CI bu commit (${GITHUB_SHA::7}) üçün uğurlu deyil: $conclusion. CI bitənə qədər gözləyin və ya xətanı düzəldin."
+            echo "::error::CI bu commit (${DEPLOY_SHA::7}) üçün uğurlu deyil: $conclusion. CI bitənə qədər gözləyin və ya xətanı düzəldin."
             exit 1
           fi
 
@@ -46,4 +58,4 @@ jobs:
           chmod 600 ~/.ssh/deploy
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           # Serverdəki məcburi əmr (remote-deploy.sh) yalnız commit SHA-nı arqument kimi qəbul edir
-          ssh -i ~/.ssh/deploy -o BatchMode=yes -o ServerAliveInterval=30 "root@$HOST" "$GITHUB_SHA"
+          ssh -i ~/.ssh/deploy -o BatchMode=yes -o ServerAliveInterval=30 "root@$HOST" "$DEPLOY_SHA"

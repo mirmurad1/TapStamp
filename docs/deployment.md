@@ -152,9 +152,9 @@ Baza miqrasiyaları (Flyway) başlanğıcda avtomatik işləyir: əvvəl platfor
 
 **Yeniləmədən əvvəl ehtiyat nüsxə götürün.**
 
-### GitHub-dan deploy (bir kliklə)
+### GitHub-dan avtomatik deploy
 
-GitHub → **Actions** → **Deploy** → **Run workflow** (`main`). Workflow ([`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml)):
+`main`-ə push olunanda CI (testlər) işləyir. CI uğurla bitən kimi **Deploy** workflow-u avtomatik başlayır. CI uğursuz olsa, deploy olmur. Əl ilə də işə salmaq olar: GitHub → **Actions** → **Deploy** → **Run workflow** (`main`). `production` mühitində (Settings → Environments) "Required reviewers" qoyulubsa, hər deploy təsdiq gözləyir. Tam avtomatik deploy üçün o qaydanı söndürün. Workflow ([`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml)):
 1. `main`-in son commit-i üçün CI-in (testlərin) uğurla bitdiyini yoxlayır. Bitməyibsə və ya uğursuzdursa, deploy olmur.
 2. Serverə SSH ilə qoşulur. Serverdə [`scripts/remote-deploy.sh`](../scripts/remote-deploy.sh) işləyir: kilid (eyni anda bir deploy) → həmin commit-ə `git merge --ff-only` → `./scripts/deploy.sh --build` (ehtiyat nüsxə daxil).
 3. Uğursuz olarsa, köhnə versiya işləməyə davam edir, GitHub-da isə xəta görünür.
