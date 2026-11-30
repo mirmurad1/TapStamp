@@ -35,8 +35,8 @@ jobs:
         run: |
           java -version
           mvn -B -v
-          curl -sS -o /dev/null -w "Maven Central: HTTP %{http_code}
-" --retry 3 https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/maven-metadata.xml || true
+          curl -sS -o /dev/null -w "Maven Central: HTTP %{http_code}" --retry 3 https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/maven-metadata.xml || true
+          echo
       # Testcontainers inteqrasiya testləri runner-dəki Docker ilə işləyir
       - run: mvn -B -ntp verify
       # OpenApiContractIT sənədi frontend-ə ixrac edir: commit olunmuş müqavilə köhnəlibsə, CI dayanır
