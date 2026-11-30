@@ -1,0 +1,135 @@
+# Monitorinq: Prometheus (metrik bazası) + node-exporter (server resursları) + cAdvisor (konteyner resursları) + Grafana.
+# Əsas tətbiqdən ayrı compose layihəsidir (deploy.sh ona toxunmur); əsas layihənin "edge" şəbəkəsinə qoşulur:
+# Prometheus oradan backend-in /actuator/prometheus-unu oxuyur, nginx isə Grafana-nı monitor domenində açır.
+#
+#   docker compose -f docker-compose.monitoring.yml up -d
+#
+# Əvvəlcə əsas layihə işləməlidir (tapstamp_edge şəbəkəsi yaranır). Ətraflı: docs/monitoring.md
+name: tapstamp-monitoring
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  prometheus:
+    logging: *logging
+    image: prom/prometheus:v3.5.0
+    restart: unless-stopped
+    mem_limit: 512m
+    # Token fayla yazılır (Prometheus konfiqurasiyasında env dəyişəni işləmir); fayl yalnız konteynerin daxilindədir
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        printf '%s' "$$APP_METRICS_TOKEN" > /prometheus/.metrics-token
+        exec /bin/prometheus \
+          --config.file=/etc/prometheus/prometheus.yml \
+          --storage.tsdb.path=/prometheus \
+          --storage.tsdb.retention.time=$${PROMETHEUS_RETENTION:-15d} \
+          --storage.tsdb.retention.size=2GB
+    environment:
+      APP_METRICS_TOKEN: ${APP_METRICS_TOKEN:?APP_METRICS_TOKEN .env-də təyin olunmalıdır}
+      PROMETHEUS_RETENTION: ${PROMETHEUS_RETENTION:-15d}
+    volumes:
+      - ./infra/monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - monitoring
+      - edge
+
+  node-exporter:
+    logging: *logging
+    image: prom/node-exporter:v1.9.1
+    restart: unless-stopped
+    mem_limit: 64m
+    command:
+      - --path.rootfs=/host
+      - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run|var/lib/docker/.+)($|/)
+    pid: host
+    volumes:
+      - /:/host:ro
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - monitoring
+
+  cadvisor:
+    logging: *logging
+    image: gcr.io/cadvisor/cadvisor:v0.52.1
+    restart: unless-stopped
+    mem_limit: 160m
+    # Yalnız Docker konteynerləri, 30 san-dən bir; lazımsız (ağır) metriklər söndürülüb
+    command:
+      - --docker_only=true
+      - --housekeeping_interval=30s
+      - --store_container_labels=false
+      - --whitelisted_container_labels=com.docker.compose.service,com.docker.compose.project
+      - --disable_metrics=advtcp,cpu_topology,cpuset,hugetlb,memory_numa,percpu,process,referenced_memory,resctrl,sched,tcp,udp
+    privileged: true
+    devices:
+      - /dev/kmsg
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    networks:
+      - monitoring
+
+  grafana:
+    logging: *logging
+    image: grafana/grafana-oss:12.1.1
+    restart: unless-stopped
+    mem_limit: 256m
+    depends_on:
+      - prometheus
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?GRAFANA_ADMIN_PASSWORD .env-də təyin olunmalıdır}
+      GF_SERVER_DOMAIN: ${APP_MONITOR_DOMAIN:-monitor.localhost}
+      GF_SERVER_ROOT_URL: https://${APP_MONITOR_DOMAIN:-monitor.localhost}/
+      GF_SECURITY_COOKIE_SECURE: "true"
+      GF_SECURITY_DISABLE_GRAVATAR: "true"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      GF_DEFAULT_LOCALE: ${GRAFANA_LOCALE:-en-US}
+      GF_DATE_FORMATS_DEFAULT_TIMEZONE: Asia/Baku
+      # Xəbərdarlıq emailləri tətbiqin SMTP-si ilə (boşdursa email getmir, xəbərdarlıq yalnız Grafana-da görünür)
+      GF_SMTP_ENABLED: ${GRAFANA_SMTP_ENABLED:-false}
+      GF_SMTP_HOST: ${SMTP_HOST:-}:${SMTP_PORT:-587}
+      GF_SMTP_USER: ${SMTP_USERNAME:-}
+      GF_SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      GF_SMTP_FROM_ADDRESS: ${APP_MAIL_FROM:-}
+      GF_SMTP_FROM_NAME: TrendStamp Monitor
+      MONITOR_ALERT_EMAIL: ${MONITOR_ALERT_EMAIL:-alerts@example.invalid}
+    volumes:
+      - ./infra/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/monitoring/grafana/dashboards:/var/lib/grafana-dashboards:ro
+      - grafana-data:/var/lib/grafana
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      monitoring: {}
+      # nginx Grafana-ya bu adla müraciət edir (infra/nginx/templates/app.conf.template)
+      edge:
+        aliases:
+          - grafana
+
+volumes:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  monitoring:
+    internal: true
+  edge:
+    name: tapstamp_edge
+    external: true

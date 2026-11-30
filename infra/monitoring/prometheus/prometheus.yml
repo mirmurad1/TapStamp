@@ -1,0 +1,31 @@
+# Prometheus: hansı mənbədən, nə qədər tez-tez metrik toplanır (docs/monitoring.md)
+global:
+  scrape_interval: 15s
+  scrape_timeout: 10s
+
+scrape_configs:
+  # Backend: deploy zamanı iki nüsxə ola bilər — "backend" DNS adının bütün IP-ləri ayrıca oxunur
+  - job_name: tapstamp-backend
+    metrics_path: /actuator/prometheus
+    authorization:
+      type: Bearer
+      credentials_file: /prometheus/.metrics-token
+    dns_sd_configs:
+      - names: [backend]
+        type: A
+        port: 8080
+        refresh_interval: 15s
+
+  - job_name: node
+    static_configs:
+      - targets: ["node-exporter:9100"]
+
+  - job_name: cadvisor
+    scrape_interval: 30s
+    static_configs:
+      - targets: ["cadvisor:8080"]
+    # Yalnız compose servisləri olan konteynerlər (cAdvisor-un öz daxili qrupları atılır)
+    metric_relabel_configs:
+      - source_labels: [container_label_com_docker_compose_service]
+        regex: ""
+        action: drop

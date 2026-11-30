@@ -202,6 +202,7 @@ Terminaldan: `docker compose -f docker-compose.yml -f docker-compose.prod.yml ex
 - [ ] `https://<şirkət>/actuator/env` → 404, `/actuator/health` → `UP`.
 - [ ] `scripts/backup.sh` əl ilə işlədilib, nüsxə yaranıb.
 - [ ] `.env` serverdən kənarda təhlükəsiz saxlanılır.
+- [ ] Monitorinq: `https://<APP_MONITOR_DOMAIN>` açılır, Grafana-da "Tətbiq" panelində backend `1` göstərir, `/actuator/prometheus` xaricdən 404 qaytarır (docs/monitoring.md).
 
 ## Email: Google Workspace (smtp.gmail.com)
 

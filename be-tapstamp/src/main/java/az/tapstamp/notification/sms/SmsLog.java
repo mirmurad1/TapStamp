@@ -12,6 +12,7 @@ import az.tapstamp.security.crypto.Aad;
 import az.tapstamp.security.crypto.EnvelopeCipher;
 import az.tapstamp.security.crypto.KeyPurpose;
 import az.tapstamp.shared.id.Ids;
+import az.tapstamp.shared.metrics.BusinessMetrics;
 import az.tapstamp.shared.pii.PhoneMasker;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -55,6 +56,7 @@ public class SmsLog {
      */
     public void record(UUID tenantId, String phone, Purpose purpose, String sentText, String storedText,
                        @Nullable String code, @Nullable String error) {
+        BusinessMetrics.sms(purpose.name(), error == null ? "SENT" : "FAILED");
         try {
             UUID id = Ids.newId();
             SmsSegments.Info info = SmsSegments.analyze(sentText);

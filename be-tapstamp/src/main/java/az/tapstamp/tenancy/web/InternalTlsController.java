@@ -44,10 +44,13 @@ public class InternalTlsController {
     private final AppProperties properties;
     private final byte[] token;
     private final String siteDomain;
+    private final String monitorDomain;
 
     public InternalTlsController(TenantRegistryMapper registry, AppProperties properties,
                                  @Value("${app.internal-token:}") String token,
-                                 @Value("${app.site.domain:}") String siteDomain) {
+                                 @Value("${app.site.domain:}") String siteDomain,
+                                 @Value("${app.monitor-domain:}") String monitorDomain) {
+        this.monitorDomain = monitorDomain;
         this.siteDomain = siteDomain;
         this.registry = registry;
         this.properties = properties;
@@ -64,6 +67,10 @@ public class InternalTlsController {
             String site = siteDomain.trim().toLowerCase(Locale.ROOT);
             domains.add(site);
             domains.add("www." + site);
+        }
+        // Monitorinq (Grafana) ünvanı, təyin olunubsa
+        if (!monitorDomain.isBlank()) {
+            domains.add(monitorDomain.trim().toLowerCase(Locale.ROOT));
         }
         return String.join("\n", domains.stream().distinct().toList()) + "\n";
     }

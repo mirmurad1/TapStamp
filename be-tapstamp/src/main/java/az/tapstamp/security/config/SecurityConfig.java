@@ -17,6 +17,7 @@ import az.tapstamp.security.admin.AdminSessionFilter;
 import az.tapstamp.security.csrf.SpaCsrfTokenRequestHandler;
 import az.tapstamp.security.web.OriginCheckFilter;
 import az.tapstamp.security.web.ProblemSecurityHandlers;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -77,7 +78,8 @@ public class SecurityConfig {
     SecurityFilterChain apiSecurityFilterChain(
             HttpSecurity http, AppProperties properties, ProblemSecurityHandlers problemHandlers, AdminRealms realms,
             AdminSessionCookies sessionCookies, AdminAuthProperties authProperties, Clock clock,
-            CustomerSessionService customerSessions, CustomerCookies customerCookies) {
+            CustomerSessionService customerSessions, CustomerCookies customerCookies,
+            @Value("${app.metrics-token:}") String metricsToken) {
         boolean secureCookies = properties.security().cookieSecure();
 
         CookieCsrfTokenRepository csrfRepository = CookieCsrfTokenRepository.withHttpOnlyFalse();
@@ -110,6 +112,8 @@ public class SecurityConfig {
                         .accessDeniedHandler(problemHandlers))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
+                        // Prometheus metrikləri: nginx xaricə açmır, üstəlik Bearer token (APP_METRICS_TOKEN) tələb olunur
+                        .requestMatchers(HttpMethod.GET, "/actuator/prometheus").access(MetricsTokenAuthorization.of(metricsToken))
                         // Daxili TLS domen siyahısı: nginx xaricə açmır, endpoint özü sirr token tələb edir
                         .requestMatchers(HttpMethod.GET, "/internal/tls/domains").permitAll()
                         .requestMatchers(HttpMethod.POST, "/internal/tls/status").permitAll()

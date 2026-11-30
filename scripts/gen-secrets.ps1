@@ -41,6 +41,8 @@ $generated = @{
     'APP_REDEMPTION_CODE_KEY'    = New-Key
     'APP_DEV_SIMULATOR_KEY'      = New-Key
     'APP_INTERNAL_TOKEN'         = New-Password
+    'APP_METRICS_TOKEN'          = New-Password
+    'GRAFANA_ADMIN_PASSWORD'     = New-Password
     'APP_PUSH_VAPID_PUBLIC_KEY'  = $vapid['APP_PUSH_VAPID_PUBLIC_KEY']
     'APP_PUSH_VAPID_PRIVATE_KEY' = $vapid['APP_PUSH_VAPID_PRIVATE_KEY']
 }

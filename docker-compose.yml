@@ -56,6 +56,9 @@ services:
       # Şirkət saytı və demo müraciətlərinin poçt qutusu
       APP_SITE_DOMAIN: ${APP_SITE_DOMAIN:-site.localhost}
       APP_SITE_INBOX: ${APP_SITE_INBOX:-}
+      # Monitorinq: Grafana domeni (TLS sertifikatı üçün) və Prometheus-un metrik tokeni (docs/monitoring.md)
+      APP_MONITOR_DOMAIN: ${APP_MONITOR_DOMAIN:-}
+      APP_METRICS_TOKEN: ${APP_METRICS_TOKEN:-}
       APP_SMS_PROVIDER: ${APP_SMS_PROVIDER:-console}
       APP_SMS_SENDER: ${APP_SMS_SENDER:-TrendStamp}
       APP_MAIL_PROVIDER: ${APP_MAIL_PROVIDER:-console}
@@ -136,6 +139,8 @@ services:
       # Platforma domenində müştəri tətbiqi açılmır (bax: infra/nginx/templates/app.conf.template)
       APP_PLATFORM_DOMAIN: ${APP_PLATFORM_DOMAIN:-platform.localhost}
       APP_SITE_DOMAIN: ${APP_SITE_DOMAIN:-site.localhost}
+      # Grafana (docker-compose.monitoring.yml)
+      APP_MONITOR_DOMAIN: ${APP_MONITOR_DOMAIN:-monitor.localhost}
     volumes:
       - ./infra/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./infra/nginx/templates:/etc/nginx/templates:ro

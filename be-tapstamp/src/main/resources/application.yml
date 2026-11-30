@@ -59,7 +59,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health
+        include: health,prometheus
   endpoint:
     health:
       show-details: never
@@ -75,6 +75,13 @@ management:
     # SMTP-nin əlçatmazlığı tətbiqi "hazır deyil" etməməlidir (email arxa planda göndərilir)
     mail:
       enabled: false
+  # Metriklər (docs/monitoring.md): hamısına "application" etiketi; HTTP cavab vaxtı üçün histogram (p95 hesablanır)
+  metrics:
+    tags:
+      application: tapstamp
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
 
 springdoc:
   api-docs:
@@ -89,6 +96,10 @@ app:
   platform-domain: ${APP_PLATFORM_DOMAIN:platform.localhost}
   # Daxili endpoint-lər (certbot üçün TLS domen siyahısı) üçün sirr; boşdursa həmin endpoint-lər işləmir
   internal-token: ${APP_INTERNAL_TOKEN:}
+  # Prometheus-un /actuator/prometheus-u oxuması üçün Bearer token; boşdursa metriklər heç kimə açılmır
+  metrics-token: ${APP_METRICS_TOKEN:}
+  # Grafana-nın domeni (monitorinq): TLS sertifikatı siyahısına əlavə olunur; boşdursa heç nə edilmir
+  monitor-domain: ${APP_MONITOR_DOMAIN:}
   # Şirkət saytı (məs. trendsolutions.az): boşdursa sayt endpoint-ləri heç bir domendə açılmır
   site:
     domain: ${APP_SITE_DOMAIN:}

@@ -33,7 +33,10 @@ import az.tapstamp.security.token.SecureTokens;
 import az.tapstamp.shared.error.ApiException;
 import az.tapstamp.shared.error.ErrorCode;
 import az.tapstamp.shared.i18n.LocalizedText;
+import az.tapstamp.shared.metrics.BusinessMetrics;
 import az.tapstamp.shared.web.ClientInfo;
+import az.tapstamp.tenancy.TenantContext;
+import az.tapstamp.tenancy.TenantInfo;
 import az.tapstamp.tier.TierService;
 import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
@@ -140,6 +143,8 @@ public class StampClaimService {
                 BrowserIdCookie.userAgentHash(client.userAgent()));
         Outcome outcome = Objects.requireNonNull(
                 tx.execute(status -> claimInTransaction(tokenHash, customerId, source)));
+        BusinessMetrics.stampClaim(TenantContext.current().map(TenantInfo::slug).orElse(null),
+                outcome.error() == null ? "OK" : outcome.error().name());
         if (outcome.error() != null) {
             throw new ApiException(outcome.error(), new Object[0], outcome.properties());
         }

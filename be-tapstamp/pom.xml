@@ -55,6 +55,11 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
+        <!-- Metriklər Prometheus formatında (/actuator/prometheus) — docs/monitoring.md -->
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-prometheus</artifactId>
+        </dependency>
 
         <!-- Verilənlər bazası: hər tenant üçün ayrıca baza (JDBC bağlantıları), miqrasiyalar Flyway ilə -->
         <dependency>

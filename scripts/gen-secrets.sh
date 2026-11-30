@@ -28,6 +28,8 @@ declare -A GENERATED=(
   [APP_OTP_PEPPER]="$(key)"
   [APP_REDEMPTION_CODE_KEY]="$(key)"
   [APP_INTERNAL_TOKEN]="$(password)"
+  [APP_METRICS_TOKEN]="$(password)"
+  [GRAFANA_ADMIN_PASSWORD]="$(password)"
   [APP_DEV_SIMULATOR_KEY]="$(key)"
   [APP_PUSH_VAPID_PUBLIC_KEY]="$(sed -n 's/^APP_PUSH_VAPID_PUBLIC_KEY=//p' <<<"$VAPID")"
   [APP_PUSH_VAPID_PRIVATE_KEY]="$(sed -n 's/^APP_PUSH_VAPID_PRIVATE_KEY=//p' <<<"$VAPID")"

@@ -19,7 +19,9 @@ import az.tapstamp.security.ratelimit.RateLimiter;
 import az.tapstamp.shared.error.ApiException;
 import az.tapstamp.shared.error.ErrorCode;
 import az.tapstamp.shared.i18n.LocalizedText;
+import az.tapstamp.shared.metrics.BusinessMetrics;
 import az.tapstamp.tenancy.TenantContext;
+import az.tapstamp.tenancy.TenantInfo;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -103,7 +105,9 @@ public class GiftCardRedemptionService {
                     Map.of("branchId", branchId.toString()));
             return giftCards.findByLookup(lookup, false).map(this::toCheck);
         }));
-        return result.orElseThrow(() -> notFound(principal));
+        GiftCardCheck redeemed = result.orElseThrow(() -> notFound(principal));
+        BusinessMetrics.giftCardRedeemed(TenantContext.current().map(TenantInfo::slug).orElse(null));
+        return redeemed;
     }
 
     /** Tarixçədə göstərilən kart sayı. */

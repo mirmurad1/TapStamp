@@ -61,6 +61,15 @@ class WebSecurityIT extends IntegrationTest {
     }
 
     @Test
+    void prometheusRequiresMetricsToken() throws Exception {
+        int anonymous = mvc.perform(get("/actuator/prometheus")).andReturn().getResponse().getStatus();
+        int wrongToken = mvc.perform(get("/actuator/prometheus").header("Authorization", "Bearer wrong"))
+                .andReturn().getResponse().getStatus();
+        assertThat(anonymous).isIn(401, 403);
+        assertThat(wrongToken).isIn(401, 403);
+    }
+
+    @Test
     void csrfCookieHasHostPrefixAttributes() throws Exception {
         MockHttpServletResponse response = mvc.perform(get("/api/v1/csrf"))
                 .andExpect(status().isNoContent())
