@@ -122,10 +122,12 @@ public class CompanyAdminService {
         if (trim(name) == null) {
             throw new ApiException(ErrorCode.VALIDATION_FAILED);
         }
+        // Səhv iş saatları limitdən asılı olmayaraq 400 alır: əvvəl məlumat yoxlanır, sonra paket limiti (409)
+        String hoursJson = hoursJson(hours);
         plans.requireBranchCapacity(activeBranches());
         UUID id = Ids.newId();
         Instant now = clock.instant();
-        companies.insertBranch(id, trim(name), trim(address), hoursJson(hours), now);
+        companies.insertBranch(id, trim(name), trim(address), hoursJson, now);
         audit.tenant("BRANCH_CREATED", AuditLogger.ActorType.STAFF, principal.userId(), "branch", id, Map.of());
         return branch(principal, id);
     }
