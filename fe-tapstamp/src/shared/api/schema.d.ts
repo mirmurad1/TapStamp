@@ -5654,14 +5654,14 @@ export interface components {
             branches?: number;
             /**
              * Format: int64
-             * @description Təqdim olunmuş (kassada istifadə edilmiş) hədiyyələr
+             * @description Verilmiş hədiyyə kartları (ləğv olunanlar istisna)
              */
-            redeemedRewards?: number;
+            issuedRewards?: number;
             /**
              * Format: int64
-             * @description Ən azı bir hədiyyəsini götürmüş müştərilər
+             * @description İstifadə olunmuş (kassada) hədiyyə kartları
              */
-            rewardedCustomers?: number;
+            redeemedRewards?: number;
             /**
              * Format: int64
              * @description Silinməmiş bütün müştərilər (aktiv və bloklanmış)

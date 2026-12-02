@@ -294,8 +294,8 @@ function StatsRow({ tenantId }: { tenantId: string }) {
         />
         <Kpi
           icon={<HandHeart />}
-          label={t("platform.detail.rewardedCustomers")}
-          value={n(stats.data?.rewardedCustomers)}
+          label={t("platform.detail.issuedRewards")}
+          value={n(stats.data?.issuedRewards)}
           loading={loading}
         />
         <Kpi

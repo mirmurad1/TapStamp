@@ -11091,15 +11091,15 @@
             "type" : "integer",
             "format" : "int32"
           },
+          "issuedRewards" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Verilmiş hədiyyə kartları (ləğv olunanlar istisna)"
+          },
           "redeemedRewards" : {
             "type" : "integer",
             "format" : "int64",
-            "description" : "Təqdim olunmuş (kassada istifadə edilmiş) hədiyyələr"
-          },
-          "rewardedCustomers" : {
-            "type" : "integer",
-            "format" : "int64",
-            "description" : "Ən azı bir hədiyyəsini götürmüş müştərilər"
+            "description" : "İstifadə olunmuş (kassada) hədiyyə kartları"
           },
           "totalCustomers" : {
             "type" : "integer",

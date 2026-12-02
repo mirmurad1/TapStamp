@@ -62,11 +62,11 @@ public class PlatformTenantService {
 
     /**
      * {@code totalCustomers} — silinməmiş bütün müştərilər (aktiv və bloklanmış);
-     * {@code rewardedCustomers} — ən azı bir hədiyyəsini götürmüş müştərilər; {@code redeemedRewards} — təqdim olunmuş
+     * {@code issuedRewards} — verilmiş hədiyyə kartları (ləğv olunanlar istisna); {@code redeemedRewards} — istifadə olunmuş
      * (kassada istifadə edilmiş) hədiyyələrin sayı.
      */
     public record TenantStats(int branches, long totalCustomers, long activeCustomers, int activeStaff,
-                              long rewardedCustomers, long redeemedRewards) {
+                              long issuedRewards, long redeemedRewards) {
     }
 
     public record OwnerView(UUID id, String email, String displayName, String status, boolean totpEnabled,
