@@ -11091,6 +11091,16 @@
             "type" : "integer",
             "format" : "int32"
           },
+          "redeemedRewards" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Təqdim olunmuş (kassada istifadə edilmiş) hədiyyələr"
+          },
+          "rewardedCustomers" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Ən azı bir hədiyyəsini götürmüş müştərilər"
+          },
           "totalCustomers" : {
             "type" : "integer",
             "format" : "int64",

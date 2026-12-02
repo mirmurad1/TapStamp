@@ -60,8 +60,13 @@ public class PlatformTenantService {
                                 Subscription subscription, boolean planExpired) {
     }
 
-    /** {@code totalCustomers} — silinməmiş bütün müştərilər (aktiv və bloklanmış). */
-    public record TenantStats(int branches, long totalCustomers, long activeCustomers, int activeStaff) {
+    /**
+     * {@code totalCustomers} — silinməmiş bütün müştərilər (aktiv və bloklanmış);
+     * {@code rewardedCustomers} — ən azı bir hədiyyəsini götürmüş müştərilər; {@code redeemedRewards} — təqdim olunmuş
+     * (kassada istifadə edilmiş) hədiyyələrin sayı.
+     */
+    public record TenantStats(int branches, long totalCustomers, long activeCustomers, int activeStaff,
+                              long rewardedCustomers, long redeemedRewards) {
     }
 
     public record OwnerView(UUID id, String email, String displayName, String status, boolean totpEnabled,

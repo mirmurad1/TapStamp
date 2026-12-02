@@ -102,7 +102,9 @@ public class PlatformTenantController {
 
     public record StatsResponse(int branches,
                                 @Schema(description = "Silinməmiş bütün müştərilər (aktiv və bloklanmış)") long totalCustomers,
-                                long activeCustomers, int activeStaff) {
+                                long activeCustomers, int activeStaff,
+                                @Schema(description = "Ən azı bir hədiyyəsini götürmüş müştərilər") long rewardedCustomers,
+                                @Schema(description = "Təqdim olunmuş (kassada istifadə edilmiş) hədiyyələr") long redeemedRewards) {
     }
 
     public record OverviewResponse(int tenants, int active, int suspended,
@@ -170,7 +172,8 @@ public class PlatformTenantController {
     @Operation(summary = "Şirkətin ümumi göstəriciləri", description = "Saylar; müştəri siyahısı ayrıca endpoint-dədir (/customers, telefonlar maskalanmış).")
     StatsResponse stats(@PathVariable UUID tenantId) {
         var stats = tenants.stats(tenantId);
-        return new StatsResponse(stats.branches(), stats.totalCustomers(), stats.activeCustomers(), stats.activeStaff());
+        return new StatsResponse(stats.branches(), stats.totalCustomers(), stats.activeCustomers(), stats.activeStaff(),
+                stats.rewardedCustomers(), stats.redeemedRewards());
     }
 
     @GetMapping("/{tenantId}/setup")

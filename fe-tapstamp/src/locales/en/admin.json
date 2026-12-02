@@ -306,6 +306,8 @@
       "totalCustomers": "Total customers",
       "customers": "Active customers",
       "staff": "Active staff",
+      "rewardedCustomers": "Customers who got a reward",
+      "redeemedRewards": "Rewards given out",
       "domains": "Domains",
       "owners": "Owners",
       "noOwners": "No owner has joined yet.",

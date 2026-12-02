@@ -5654,6 +5654,16 @@ export interface components {
             branches?: number;
             /**
              * Format: int64
+             * @description Təqdim olunmuş (kassada istifadə edilmiş) hədiyyələr
+             */
+            redeemedRewards?: number;
+            /**
+             * Format: int64
+             * @description Ən azı bir hədiyyəsini götürmüş müştərilər
+             */
+            rewardedCustomers?: number;
+            /**
+             * Format: int64
              * @description Silinməmiş bütün müştərilər (aktiv və bloklanmış)
              */
             totalCustomers?: number;

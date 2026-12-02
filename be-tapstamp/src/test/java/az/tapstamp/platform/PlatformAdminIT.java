@@ -93,6 +93,8 @@ class PlatformAdminIT extends AdminIntegrationTest {
         String body = admin.get("/tenants/" + alphaId + "/stats").andExpect(status().isOk())
                 .andExpect(jsonPath("$.branches").isNumber())
                 .andExpect(jsonPath("$.totalCustomers").isNumber())
+                .andExpect(jsonPath("$.rewardedCustomers").isNumber())
+                .andExpect(jsonPath("$.redeemedRewards").isNumber())
                 .andReturn().getResponse().getContentAsString();
         assertThat(body).doesNotContain("phone", "+994");
         // Google rəyi üçün çap kartları: QR şirkətin domeninə aparır
